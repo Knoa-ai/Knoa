@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KNOA.US — Autonomous AI Workforces & Agentic AI Agency</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            onyx: '#09090B',
+            obsidian: '#121217',
+            borderSubtle: '#22222A',
+            gold: '#D4AF37',
+            goldLight: '#E5C558',
+            emeraldAccent: '#10B981',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Subtle luxury grid background */
+    .bg-luxury-grid {
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Gold shimmer border on hover */
+    .card-luxury {
+      background-color: #121217;
+      border: 1px solid #22222A;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-luxury:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 12px 40px -12px rgba(212, 175, 55, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #22222A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F46;
+    }
+
+    /* AI Markdown Output Styling */
+    .ai-output h1, .ai-output h2, .ai-output h3 {
+      color: #FAFAFA;
+      font-weight: 700;
+      margin-top: 1.15rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .ai-output h1 { font-size: 1.25rem; color: #D4AF37; }
+    .ai-output h2 { font-size: 1.1rem; color: #E5C558; border-bottom: 1px solid #22222A; padding-bottom: 0.3rem; }
+    .ai-output h3 { font-size: 0.98rem; color: #F4F4F5; }
+    .ai-output p {
+      color: #D4D4D8;
+      line-height: 1.65;
+      margin-bottom: 0.75rem;
+      font-size: 0.92rem;
+    }
+    .ai-output ul, .ai-output ol {
+      margin-left: 1.25rem;
+      margin-bottom: 0.85rem;
+      color: #D4D4D8;
+      font-size: 0.92rem;
+    }
+    .ai-output ul { list-style-type: disc; }
+    .ai-output ol { list-style-type: decimal; }
+    .ai-output li { margin-bottom: 0.35rem; line-height: 1.55; }
+    .ai-output strong { color: #FFFFFF; font-weight: 600; }
+    .ai-output code {
+      background: #1B1B22;
+      color: #E5C558;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.35rem;
+      font-size: 0.85rem;
+    }
+    .ai-output blockquote {
+      border-left: 3px solid #D4AF37;
+      padding-left: 0.9rem;
+      margin: 0.8rem 0;
+      color: #A1A1AA;
+      font-style: italic;
+    }
+
+    /* Pulse dot */
+    @keyframes pulse-emerald {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+    .pulse-dot {
+      animation: pulse-emerald 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[100] hidden items-center gap-3 rounded-xl border border-gold/40 bg-obsidian px-4 py-3 text-sm font-medium text-white shadow-2xl transition-all">
+    <span class="h-2.5 w-2.5 rounded-full bg-emeraldAccent"></span>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-50 border-b border-borderSubtle/80 bg-onyx/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl border border-gold/40 bg-gradient-to-br from-gold/20 to-transparent shadow-inner">
+          <svg class="h-5 w-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display text-lg font-extrabold tracking-wider text-white">KNOA<span class="text-gold">.US</span></span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-zinc-400">Agentic AI Agency</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#capabilities" class="hover:text-white transition-colors">Capabilities</a>
+        <a href="#ai-tools" class="hover:text-white transition-colors flex items-center gap-1.5">
+          12 Free AI Tools
+          <span class="rounded-full bg-gold/15 border border-gold/30 px-2 py-0.5 text-[10px] font-semibold text-gold">LIVE</span>
+        </a>
+        <a href="#case-impact" class="hover:text-white transition-colors">Case Impact</a>
+      </nav>
+
+      <!-- Primary CTA & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#audit-funnel" class="inline-flex items-center gap-2 rounded-xl bg-gold px-4 py-2.5 text-sm font-semibold text-onyx hover:bg-goldLight transition-all shadow-lg shadow-gold/15">
+          <span>Book AI Audit</span>
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden rounded-xl border border-borderSubtle bg-obsidian p-2.5 text-zinc-300 hover:text-white" aria-label="Toggle Menu">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-borderSubtle bg-obsidian px-4 py-4 space-y-3">
+      <a href="#capabilities" class="block rounded-lg px-3 py-2 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Capabilities</a>
+      <a href="#ai-tools" class="block rounded-lg px-3 py-2 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">12 Free AI Tools</a>
+      <a href="#case-impact" class="block rounded-lg px-3 py-2 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">Case Impact</a>
+      <a href="#audit-funnel" class="block rounded-lg bg-gold/15 border border-gold/30 px-3 py-2 text-sm font-semibold text-gold">Book AI Audit →</a>
+    </div>
+  </header>
+
+  <!-- SECTION 1: AGENCY HERO & POSITIONING -->
+  <section class="relative overflow-hidden bg-luxury-grid pt-16 pb-20 sm:pt-24 sm:pb-28">
+    <!-- Ambient Gold Glow -->
+    <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[420px] w-[780px] rounded-full bg-gold/10 blur-[120px]"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Live Status Pill -->
+      <div class="inline-flex items-center gap-2.5 rounded-full border border-borderSubtle bg-obsidian/90 px-4 py-1.5 text-xs font-medium text-zinc-300 mb-8 shadow-sm">
+        <span class="h-2 w-2 rounded-full bg-emeraldAccent pulse-dot"></span>
+        <span>Enterprise Agentic AI Systems</span>
+        <span class="text-zinc-600">|</span>
+        <span class="text-gold font-semibold">Q1 Deployment Slots Open</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="mx-auto max-w-4xl font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.1]">
+        Replace Manual Bottlenecks with <span class="bg-gradient-to-r from-gold via-goldLight to-amber-200 bg-clip-text text-transparent">Autonomous AI Workforces.</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-zinc-400 leading-relaxed">
+        Knoa.us is a premier Agentic AI Agency engineering production-grade multi-agent systems, CRM/ERP integrations, and autonomous revenue operations for founders, executives, and scaling enterprises.
+      </p>
+
+      <!-- Hero CTAs -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#ai-tools" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-7 py-3.5 text-sm font-bold text-onyx hover:bg-goldLight transition-all shadow-xl shadow-gold/20">
+          <span>Launch 12 Free Executive AI Tools</span>
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+          </svg>
+        </a>
+        <a href="#audit-funnel" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-borderSubtle bg-obsidian px-7 py-3.5 text-sm font-semibold text-white hover:border-gold/50 hover:bg-white/5 transition-all">
+          <span>Pre-Qualify for Custom Implementation</span>
+        </a>
+      </div>
+
+      <!-- Trust Bar / Enterprise Metrics -->
+      <div id="case-impact" class="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div class="card-luxury rounded-2xl p-5 text-left">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Overhead Reduction</span>
+            <span class="text-xs font-semibold text-emeraldAccent">Verified</span>
+          </div>
+          <div class="mt-2 font-display text-3xl font-extrabold text-white">60%+</div>
+          <p class="mt-1 text-xs text-zinc-500">Average operational cost reclaimed across back-office workflows.</p>
+        </div>
+
+        <div class="card-luxury rounded-2xl p-5 text-left">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Uptime & SLA</span>
+            <span class="h-2 w-2 rounded-full bg-emeraldAccent"></span>
+          </div>
+          <div class="mt-2 font-display text-3xl font-extrabold text-white">24/7</div>
+          <p class="mt-1 text-xs text-zinc-500">Autonomous multi-agent execution with zero human fatigue.</p>
+        </div>
+
+        <div class="card-luxury rounded-2xl p-5 text-left">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Speed to Production</span>
+            <span class="text-xs font-semibold text-gold">Agile</span>
+          </div>
+          <div class="mt-2 font-display text-3xl font-extrabold text-white">14-Day</div>
+          <p class="mt-1 text-xs text-zinc-500">Rapid sprint deployment from workflow audit to live agents.</p>
+        </div>
+
+        <div class="card-luxury rounded-2xl p-5 text-left">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium uppercase tracking-wider text-zinc-400">Enterprise Security</span>
+            <span class="text-xs font-semibold text-emeraldAccent">Compliant</span>
+          </div>
+          <div class="mt-2 font-display text-3xl font-extrabold text-white">SOC-Ready</div>
+          <p class="mt-1 text-xs text-zinc-500">Human-in-the-loop guardrails, audit logs & private VPC options.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CORE AGENTIC AI CAPABILITIES -->
+  <section id="capabilities" class="border-t border-borderSubtle bg-onyx py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Core Architecture</span>
+          <h2 class="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">Engineered for High-Margin Autonomy</h2>
+        </div>
+        <p class="max-w-md text-sm text-zinc-400">
+          We don't build fragile chatbots. We architect deterministic, tool-using AI agent swarms integrated directly into your revenue and operations stack.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <!-- Capability 1 -->
+        <div class="card-luxury rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 text-gold">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Autonomous Revenue & SDR Agents</h3>
+            <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+              Multi-channel prospecting, instant inbound lead qualification, MEDDIC scoring, and autonomous calendar booking integrated with your CRM.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-borderSubtle flex items-center justify-between text-xs text-zinc-500">
+            <span>Pipeline Velocity</span>
+            <span class="text-emeraldAccent font-semibold">+3.4x Output</span>
+          </div>
+        </div>
+
+        <!-- Capability 2 -->
+        <div class="card-luxury rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 text-gold">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Operations & Back-Office Multi-Agent Systems</h3>
+            <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+              End-to-end SOP automation for invoice reconciliation, client onboarding, support triage, and vendor compliance with human-in-the-loop approvals.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-borderSubtle flex items-center justify-between text-xs text-zinc-500">
+            <span>Manual Touchpoints</span>
+            <span class="text-emeraldAccent font-semibold">-78% Reduced</span>
+          </div>
+        </div>
+
+        <!-- Capability 3 -->
+        <div class="card-luxury rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 text-gold">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Executive Knowledge & Task Mining Agents</h3>
+            <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+              Enterprise RAG pipelines and task-mining intelligence that synthesize board memos, surface operational bottlenecks, and turn meetings into action.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-borderSubtle flex items-center justify-between text-xs text-zinc-500">
+            <span>Decision Speed</span>
+            <span class="text-emeraldAccent font-semibold">Real-Time</span>
+          </div>
+        </div>
+
+        <!-- Capability 4 -->
+        <div class="card-luxury rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 text-gold">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Custom CRM / Telephony / ERP AI Integration</h3>
+            <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+              Deep bi-directional API orchestration across Salesforce, HubSpot, GoHighLevel, SAP, Odoo, Slack, and AI Voice Telephony agents.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-borderSubtle flex items-center justify-between text-xs text-zinc-500">
+            <span>Stack Sync</span>
+            <span class="text-emeraldAccent font-semibold">Zero Silos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THE 12 FREE EXECUTIVE AI TOOLS DASHBOARD -->
+  <section id="ai-tools" class="border-t border-borderSubtle bg-[#0B0B0F] py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-xs font-semibold text-gold mb-4">
+          <span>FREE EXECUTIVE SANDBOX</span>
+        </div>
+        <h2 class="font-display text-3xl font-extrabold text-white sm:text-4xl">
+          12 Free Executive AI Tools
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-zinc-400">
+          Test Knoa's agentic intelligence on your real business data right now. No sign-up wall. Instant executive-grade deliverables.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="category-tabs" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+        <button data-category="All" class="tab-btn active rounded-xl border border-gold bg-gold px-4 py-2 text-xs sm:text-sm font-semibold text-onyx transition-all">
+          All (12)
+        </button>
+        <button data-category="Revenue & Sales" class="tab-btn rounded-xl border border-borderSubtle bg-obsidian px-4 py-2 text-xs sm:text-sm font-medium text-zinc-300 hover:border-gold/40 hover:text-white transition-all">
+          Revenue & Sales
+        </button>
+        <button data-category="Operations & SOPs" class="tab-btn rounded-xl border border-borderSubtle bg-obsidian px-4 py-2 text-xs sm:text-sm font-medium text-zinc-300 hover:border-gold/40 hover:text-white transition-all">
+          Operations & SOPs
+        </button>
+        <button data-category="Leadership & Strategy" class="tab-btn rounded-xl border border-borderSubtle bg-obsidian px-4 py-2 text-xs sm:text-sm font-medium text-zinc-300 hover:border-gold/40 hover:text-white transition-all">
+          Leadership & Strategy
+        </button>
+        <button data-category="Risk & Finance" class="tab-btn rounded-xl border border-borderSubtle bg-obsidian px-4 py-2 text-xs sm:text-sm font-medium text-zinc-300 hover:border-gold/40 hover:text-white transition-all">
+          Risk & Finance
+        </button>
+      </div>
+
+      <!-- Tools Grid -->
+      <div id="tools-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INTERACTIVE 3-STEP AI CONSULTATION PRE-QUALIFICATION FUNNEL -->
+  <section id="audit-funnel" class="border-t border-borderSubtle bg-onyx py-20 sm:py-24 relative overflow-hidden">
+    <div class="pointer-events-none absolute bottom-0 right-0 h-[360px] w-[500px] rounded-full bg-gold/5 blur-[120px]"></div>
+
+    <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Executive Implementation</span>
+        <h2 class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">
+          Pre-Qualify for Your Knoa AI Audit
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-zinc-400">
+          Complete this 90-second executive intake to receive an instant Implementation Readiness Brief and priority engineering consultation.
+        </p>
+      </div>
+
+      <!-- Multi-Step Form Card -->
+      <div class="rounded-3xl border border-borderSubtle bg-obsidian p-6 sm:p-10 shadow-2xl">
+        <!-- Stepper Header -->
+        <div id="funnel-stepper" class="mb-8 flex items-center justify-between border-b border-borderSubtle pb-6">
+          <div class="flex items-center gap-2.5 step-indicator" data-step="1">
+            <span class="step-num flex h-8 w-8 items-center justify-center rounded-full bg-gold text-xs font-bold text-onyx">1</span>
+            <span class="hidden sm:inline text-xs font-semibold text-white">Company Profile</span>
+          </div>
+          <div class="h-px flex-1 bg-borderSubtle mx-3"></div>
+          <div class="flex items-center gap-2.5 step-indicator" data-step="2">
+            <span class="step-num flex h-8 w-8 items-center justify-center rounded-full border border-borderSubtle bg-onyx text-xs font-bold text-zinc-400">2</span>
+            <span class="hidden sm:inline text-xs font-medium text-zinc-400">Automation Scope</span>
+          </div>
+          <div class="h-px flex-1 bg-borderSubtle mx-3"></div>
+          <div class="flex items-center gap-2.5 step-indicator" data-step="3">
+            <span class="step-num flex h-8 w-8 items-center justify-center rounded-full border border-borderSubtle bg-onyx text-xs font-bold text-zinc-400">3</span>
+            <span class="hidden sm:inline text-xs font-medium text-zinc-400">Contact & Handoff</span>
+          </div>
+        </div>
+
+        <!-- Inline Error Banner -->
+        <div id="funnel-error" class="hidden mb-6 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs font-medium text-red-300"></div>
+
+        <!-- Form -->
+        <form id="audit-form" novalidate>
+          <!-- STEP 1: COMPANY PROFILE -->
+          <div id="step-1" class="funnel-step space-y-5">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Full Name *</label>
+                <input type="text" id="f-name" placeholder="e.g. Alex Mercer" class="w-full rounded-xl border border-borderSubtle bg-onyx px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold focus:outline-none" required />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Role / Title *</label>
+                <input type="text" id="f-role" placeholder="e.g. Founder, CEO, VP Ops" class="w-full rounded-xl border border-borderSubtle bg-onyx px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold focus:outline-none" required />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Company Website *</label>
+                <input type="text" id="f-website" placeholder="https://yourcompany.com" class="w-full rounded-xl border border-borderSubtle bg-onyx px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold focus:outline-none" required />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Team Size *</label>
+                <select id="f-team" class="w-full rounded-xl border border-borderSubtle bg-onyx px-4 py-3 text-sm text-white focus:border-gold focus:outline-none">
+                  <option value="1–10 (Founder-Led)">1–10 (Founder-Led)</option>
+                  <option value="11–50 (Scaling SMB)" selected>11–50 (Scaling SMB)</option>
+                  <option value="51–250 (Mid-Market)">51–250 (Mid-Market)</option>
+                  <option value="250+ (Enterprise)">250+ (Enterprise)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Annual Revenue Tier *</label>
+                <select id="f-revenue" class="w-full rounded-xl border border-borderSubtle bg-onyx px-4 py-3 text-sm text-white focus:border-gold focus:outline-none">
+                  <option value="Under $500K">Under $500K</option>
+                  <option value="$500K – $2M">$500K – $2M</option>
+                  <option value="$2M – $10M" selected>$2M – $10M</option>
+                  <option value="$10M – $50M">$10M – $50M</option>
+                  <option value="$50M+ Enterprise">$50M+ Enterprise</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-4 flex justify-end">
+              <button type="button" onclick="nextStep(2)" class="inline-flex items-center gap-2 rounded-xl bg-gold px-6 py-3 text-sm font-bold text-onyx hover:bg-goldLight transition-all">
+                <span>Continue to Automation Scope</span>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: AUTOMATION SCOPE -->
+          <div id="step-2" class="funnel-step hidden space-y-6">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Primary Operational Bottleneck *</label>
+              <select id="f-bottleneck" class="w-full rounded-xl border border-borderSubtle bg-onyx px-4 py-3 text-sm text-white focus:border-gold focus:outline-none">
+                <option value="Outbound Sales & Lead Qualification">Outbound Sales & Lead Qualification</option>
+                <option value="Back-Office SOPs & Manual Data Entry">Back-Office SOPs & Manual Data Entry</option>
+                <option value="Customer Support & Ticket Triage">Customer Support & Ticket Triage</option>
+                <option value="CRM / ERP / Telephony Fragmentation">CRM / ERP / Telephony Fragmentation</option>
+                <option value="Executive Reporting & Knowledge Mining">Executive Reporting & Knowledge Mining</option>
+                <option value="Full-Company Autonomous AI Workforce">Full-Company Autonomous AI Workforce</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">Current Tech Stack (Select all that apply)</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="f-stack-group">
+                <label class="flex items-center gap-2.5 rounded-xl border border-borderSubtle bg-onyx px-3 py-2.5 text-xs text-zinc-300 cursor-pointer hover:border-gold/40">
+                  <input type="checkbox" value="Salesforce" class="accent-[#D4AF37] rounded" /> Salesforce
+                </label>
+                <label class="flex items-center gap-2.5 rounded-xl border border-borderSubtle bg-onyx px-3 py-2.5 text-xs text-zinc-300 cursor-pointer hover:border-gold/40">
+                  <input type="checkbox" value="HubSpot" class="accent-[#D4AF37] rounded" /> HubSpot
+                </label>
+                <label class="flex items-center gap-2.5 rounded-xl border border-borderSubtle bg-onyx px-3 py-2.5 text-xs text-zinc-300 cursor-pointer hover:border-gold/40">
+                  <input type="checkbox" value="GoHighLevel" class="accent-[#D4AF37] rounded" /> GoHighLevel
+                </label>
+                <label class="flex items-center gap-2.5 rounded-xl border border-borderSubtle bg-onyx px-3 py-2.5 text-xs text-zinc-300 cursor-pointer hover:border-gold/40">
+                  <input type="checkbox" value="Slack" class="accent-[#D4AF37] rounded" /> Slack
+                </label>
+                <label class="flex items-center gap-2.5 rounded-xl border border-borderSubtle bg-onyx px-3 py-2.5 text-xs text-zinc-300 cursor-pointer hover:border-gold/40">
+                  <input type="checkbox" value="SAP" class="accent-[#D4AF37] rounded" /> SAP
+                </label>
+                <label class="flex items-center gap-2.5 rounded-xl border border-borderSubtle bg-onyx px-3 py-2.5 text-xs text-zinc-300 cursor-pointer hover:border-gold/40">
+                  <input type="checkbox" value="Odoo" class="accent-[#D4AF37] rounded" /> Odoo
+                </label>
+                <label class="flex items-center gap-2.5 rounded-xl border border-borderSubtle bg-onyx px-3 py-2.5 text-xs text-zinc-300 cursor-pointer hover:border-gold/40">
+                  <input type="checkbox" value="Microsoft 365" class="accent-[#D4AF37] rounded" /> Microsoft 365
+                </label>
+                <label class="flex items-center gap-2.5 rounded-xl border border-borderSubtle bg-onyx px-3 py-2.5 text-xs text-zinc-300 cursor-pointer hover:border-gold/40">
+                  <input type="checkbox" value="Zendesk / Intercom" class="accent-[#D4AF37] rounded" /> Zendesk / Intercom
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Target Deployment Timeline</label>
+                <select id="f-timeline" class="w-full rounded-xl border border-borderSubtle bg-onyx px-4 py-3 text-sm text-white focus:border-gold focus:outline-none">
+                  <option value="Immediate (Within 14 Days)">Immediate (Within 14 Days)</option>
+                  <option value="30–60 Days" selected>30–60 Days</option>
+                  <option value="This Quarter (90 Days)">This Quarter (90 Days)</option>
+                  <option value="Exploratory / Budgeting">Exploratory / Budgeting</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Monthly AI Investment Tier</label>
+                <select id="f-budget" class="w-full rounded-xl border border-borderSubtle bg-onyx px-4 py-3 text-sm text-white focus:border-gold focus:outline-none">
+                  <option value="$3,000 – $7,500 / mo">$3,000 – $7,500 / mo (Core Sprint)</option>
+                  <option value="$7,500 – $15,000 / mo" selected>$7,500 – $15,000 / mo (Multi-Agent Suite)</option>
+                  <option value="$15,000 – $35,000 / mo">$15,000 – $35,000 / mo (Enterprise Workforce)</option>
+                  <option value="$35,000+ / mo Custom SLA">$35,000+ / mo (Custom Dedicated Pod)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-4 flex items-center justify-between">
+              <button type="button" onclick="prevStep(1)" class="rounded-xl border border-borderSubtle bg-onyx px-5 py-3 text-sm font-semibold text-zinc-300 hover:text-white">
+                ← Back
+              </button>
+              <button type="button" onclick="nextStep(3)" class="inline-flex items-center gap-2 rounded-xl bg-gold px-6 py-3 text-sm font-bold text-onyx hover:bg-goldLight transition-all">
+                <span>Final Step: Contact</span>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: CONTACT & INSTANT HANDOFF -->
+          <div id="step-3" class="funnel-step hidden space-y-5">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Work Email *</label>
+                <input type="email" id="f-email" placeholder="alex@company.com" class="w-full rounded-xl border border-borderSubtle bg-onyx px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold focus:outline-none" required />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">WhatsApp / Direct Phone *</label>
+                <input type="tel" id="f-phone" placeholder="+1 (555) 234-5678" class="w-full rounded-xl border border-borderSubtle bg-onyx px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold focus:outline-none" required />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Project Brief & Goals</label>
+              <textarea id="f-brief" rows="4" placeholder="Describe the workflows you want to automate or the KPIs you want to impact..." class="w-full rounded-xl border border-borderSubtle bg-onyx px-4 py-3 text-sm text-white placeholder-zinc-500 focus:border-gold focus:outline-none"></textarea>
+            </div>
+
+            <div class="pt-4 flex items-center justify-between">
+              <button type="button" onclick="prevStep(2)" class="rounded-xl border border-borderSubtle bg-onyx px-5 py-3 text-sm font-semibold text-zinc-300 hover:text-white">
+                ← Back
+              </button>
+              <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gold px-7 py-3.5 text-sm font-bold text-onyx hover:bg-goldLight transition-all shadow-lg shadow-gold/20">
+                <span>Generate Implementation Readiness Brief</span>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- INSTANT READINESS BRIEF OUTPUT (Hidden until submitted) -->
+        <div id="readiness-brief" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-emeraldAccent/30 bg-emeraldAccent/10 p-5">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emeraldAccent/20 text-emeraldAccent">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display text-lg font-bold text-white">Knoa Implementation Readiness Brief Generated</h3>
+                <p class="text-xs text-emeraldAccent font-medium" id="brief-ref-id">Reference ID: KNOA-2026-8841</p>
+              </div>
+            </div>
+            <button type="button" onclick="resetFunnel()" class="text-xs font-semibold text-zinc-400 hover:text-white underline">
+              Edit Submission
+            </button>
+          </div>
+
+          <div id="brief-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl border border-borderSubtle bg-onyx p-5 text-sm">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+            <a id="handoff-email" href="#" class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-bold text-onyx hover:bg-goldLight transition-all">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+              <span>Send Brief via Email</span>
+            </a>
+            <a id="handoff-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-emeraldAccent/40 bg-emeraldAccent/15 px-6 py-3.5 text-sm font-bold text-emeraldAccent hover:bg-emeraldAccent/25 transition-all">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+              </svg>
+              <span>Priority WhatsApp Handoff</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-borderSubtle bg-[#070709] py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-4">
+        <div class="md:col-span-1">
+          <div class="flex items-center gap-2.5">
+            <span class="font-display text-xl font-extrabold tracking-wider text-white">KNOA<span class="text-gold">.US</span></span>
+          </div>
+          <p class="mt-3 text-xs text-zinc-400 leading-relaxed">
+            Leading Agentic AI Agency building autonomous multi-agent workforces, enterprise CRM/ERP integrations, and revenue operations automation.
+          </p>
+          <div class="mt-4 inline-flex items-center gap-2 text-xs text-emeraldAccent">
+            <span class="h-2 w-2 rounded-full bg-emeraldAccent"></span>
+            <span>All AI Agents Operational</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-2">
+          <h4 class="text-xs font-semibold uppercase tracking-widest text-zinc-300 mb-4">Quick Launch: 12 Free Executive Tools</h4>
+          <div id="footer-tool-links" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-400">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="md:col-span-1">
+          <h4 class="text-xs font-semibold uppercase tracking-widest text-zinc-300 mb-4">Executive Desk</h4>
+          <ul class="space-y-2.5 text-xs text-zinc-400">
+            <li><a href="#capabilities" class="hover:text-gold transition-colors">Agentic Capabilities</a></li>
+            <li><a href="#case-impact" class="hover:text-gold transition-colors">Enterprise ROI Metrics</a></li>
+            <li><a href="#audit-funnel" class="hover:text-gold transition-colors">Book AI Implementation Audit</a></li>
+            <li class="pt-2 text-zinc-500">concierge@knoa.us</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 border-t border-borderSubtle pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© 2026 Knoa.us — Agentic AI Agency. All rights reserved.</p>
+        <p>SOC-Ready Governance • Built for High-Growth Enterprises</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE AI TOOL WORKSPACE MODAL -->
+  <div id="tool-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6">
+    <div class="relative flex h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-borderSubtle bg-obsidian shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-borderSubtle bg-onyx/90 px-5 py-4 sm:px-7">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div id="modal-icon" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 text-gold"></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="modal-category" class="text-[10px] font-bold uppercase tracking-widest text-gold"></span>
+            </div>
+            <h3 id="modal-title" class="truncate font-display text-base sm:text-lg font-bold text-white"></h3>
+          </div>
+        </div>
+        <button id="close-modal-btn" class="rounded-xl border border-borderSubtle bg-obsidian p-2 text-zinc-400 hover:border-gold/40 hover:text-white transition-colors" aria-label="Close Workspace">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Split-Pane Body -->
+      <div class="grid flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-12 lg:overflow-hidden">
+        <!-- Left Pane: Inputs -->
+        <div class="flex flex-col border-b border-borderSubtle p-5 sm:p-7 lg:col-span-5 lg:border-b-0 lg:border-r lg:overflow-y-auto bg-[#0D0D12]">
+          <p id="modal-desc" class="text-xs sm:text-sm text-zinc-400 mb-6 leading-relaxed"></p>
+          <form id="tool-input-form" class="space-y-4 flex-1">
+            <div id="tool-fields-container" class="space-y-4">
+              <!-- Dynamic fields injected here -->
+            </div>
+
+            <div class="pt-4 sticky bottom-0 bg-[#0D0D12] pb-1">
+              <button type="submit" id="run-agent-btn" class="w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-gold px-5 py-3.5 text-sm font-bold text-onyx hover:bg-goldLight transition-all shadow-lg shadow-gold/20 disabled:opacity-60 disabled:cursor-not-allowed">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                </svg>
+                <span>Run Knoa AI Agent</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Pane: Output & Lead Bridge -->
+        <div class="flex flex-col p-5 sm:p-7 lg:col-span-7 lg:overflow-y-auto bg-onyx">
+          <!-- Output Toolbar -->
+          <div class="flex items-center justify-between border-b border-borderSubtle pb-3.5 mb-5">
+            <div class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-gold"></span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Knoa Agent Deliverable</span>
+            </div>
+            <div id="output-actions" class="hidden items-center gap-2">
+              <button type="button" id="copy-output-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-borderSubtle bg-obsidian px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-gold/40 hover:text-white transition-colors">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                </svg>
+                <span>Copy</span>
+              </button>
+              <button type="button" id="download-md-btn" class="inline-flex items-center gap-1.5 rounded-lg border border-borderSubtle bg-obsidian px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-gold/40 hover:text-white transition-colors">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                <span>Download .md</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="output-empty" class="flex flex-1 flex-col items-center justify-center py-14 text-center">
+            <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-borderSubtle bg-obsidian text-zinc-500">
+              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+              </svg>
+            </div>
+            <h4 class="font-display text-base font-semibold text-zinc-200">Ready for Executive Input</h4>
+            <p class="mt-1.5 max-w-sm text-xs text-zinc-500">
+              Fill in your business parameters on the left and click <span class="text-gold font-medium">Run Knoa AI Agent</span> to generate your structured deliverable.
+            </p>
+          </div>
+
+          <!-- Loading State -->
+          <div id="output-loading" class="hidden flex-1 flex-col items-center justify-center py-14 text-center">
+            <div class="h-10 w-10 animate-spin rounded-full border-2 border-borderSubtle border-t-gold mb-4"></div>
+            <h4 class="font-display text-sm font-semibold text-white">Knoa AI Agent Executing...</h4>
+            <p class="mt-1 text-xs text-zinc-400">Synthesizing executive strategy & structured deliverables</p>
+          </div>
+
+          <!-- Deterministic KPI Strip (for ROI Calculator etc.) -->
+          <div id="output-kpi-strip" class="hidden grid-cols-1 sm:grid-cols-3 gap-3 mb-5"></div>
+
+          <!-- AI Rendered Output -->
+          <div id="output-content" class="hidden ai-output flex-1"></div>
+
+          <!-- LEAD GENERATION BRIDGE CTA (Shown inside every tool output pane) -->
+          <div id="lead-bridge-cta" class="hidden mt-8 rounded-2xl border border-gold/35 bg-gradient-to-r from-gold/10 via-obsidian to-obsidian p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-gold mb-1">Production Deployment</span>
+                <p class="text-xs sm:text-sm font-semibold text-white">
+                  Want Knoa.us to build &amp; deploy this as a 24/7 autonomous agent inside your business?
+                </p>
+              </div>
+              <button type="button" id="bridge-prequalify-btn" class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-gold px-4 py-2.5 text-xs font-bold text-onyx hover:bg-goldLight transition-all shadow-md shadow-gold/15">
+                <span>Pre-Qualify for Implementation →</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION & 12 EXECUTIVE AI TOOLS DEFINITIONS
+    // =========================================================================
+    const apiKey = ""; // Provided automatically at runtime in Canvas
+    const GEMINI_MODEL = "gemini-3-flash-preview";
+
+    const TOOLS = [
+      {
+        id: "roi-calculator",
+        title: "AI Workforce ROI & Payroll Calculator",
+        category: "Risk & Finance",
+        badge: "Calculator + AI",
+        description: "Calculate exact annual payroll savings, hours reclaimed, and payback period when deploying autonomous AI agents across repetitive roles.",
+        icon: `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+        fields: [
+          { id: "department", label: "Target Department / Function", type: "text", placeholder: "e.g. Sales Development, Customer Support, Finance Ops", defaultValue: "Sales Operations & Client Onboarding" },
+          { id: "headcount", label: "Employees Performing Manual Tasks", type: "number", placeholder: "e.g. 6", defaultValue: "6" },
+          { id: "avgSalary", label: "Average Annual Fully-Loaded Salary ($ USD)", type: "number", placeholder: "e.g. 75000", defaultValue: "75000" },
+          { id: "automationPct", label: "Estimated % of Workflow Automatable (20–85%)", type: "number", placeholder: "e.g. 55", defaultValue: "55" },
+          { id: "implementationCost", label: "Estimated AI Implementation Budget ($ USD)", type: "number", placeholder: "e.g. 25000", defaultValue: "25000" }
+        ],
+        computeKPIs: (v) => {
+          const hc = Math.max(1, Number(v.headcount) || 1);
+          const sal = Math.max(10000, Number(v.avgSalary) || 60000);
+          const pct = Math.min(90, Math.max(10, Number(v.automationPct) || 50)) / 100;
+          const cost = Math.max(1000, Number(v.implementationCost) || 20000);
+          const annualSavings = Math.round(hc * sal * pct);
+          const hoursReclaimed = Math.round(hc * 2080 * pct);
+          const paybackMonths = (cost / (annualSavings / 12)).toFixed(1);
+          return [
+            { label: "Annual Payroll Reclaimed", value: `$${annualSavings.toLocaleString()}`, accent: "text-emeraldAccent" },
+            { label: "Annual Hours Freed", value: `${hoursReclaimed.toLocaleString()} hrs`, accent: "text-gold" },
+            { label: "Est. Payback Period", value: `${paybackMonths} Months`, accent: "text-white" }
+          ];
+        },
+        systemPrompt: "You are a McKinsey-level AI Transformation CFO at Knoa.us. Provide a concise, board-ready ROI narrative based on the provided financial metrics. Use crisp markdown headings, bullet points, and a 90-day realization roadmap.",
+        buildPrompt: (v) => `Analyze the AI Workforce ROI for ${v.department}: ${v.headcount} employees at $${v.avgSalary}/yr average salary, with ${v.automationPct}% automatable workload and $${v.implementationCost} implementation investment. Provide: 1) Executive Financial Summary, 2) Hidden Second-Order Gains (speed, error reduction, 24/7 coverage), and 3) 90-Day Deployment & Risk Mitigation Plan.`
+      },
+      {
+        id: "sop-to-agent",
+        title: "SOP-to-Autonomous-Agent Blueprint",
+        category: "Operations & SOPs",
+        badge: "Architecture",
+        description: "Convert any manual Standard Operating Procedure into a production multi-agent architecture with triggers, API tools, and human-in-the-loop checkpoints.",
+        icon: `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z"/></svg>`,
+        fields: [
+          { id: "workflowName", label: "Workflow / SOP Name", type: "text", placeholder: "e.g. New Client Onboarding & Contract Provisioning", defaultValue: "B2B Client Onboarding & CRM Provisioning" },
+          { id: "steps", label: "Describe Current Manual Steps", type: "textarea", placeholder: "Paste or describe your step-by-step manual process...", defaultValue: "1. Sales marks deal Closed-Won in HubSpot. 2. Ops manually creates Slack channel & Google Drive folders. 3. Finance drafts invoice in Stripe. 4. Account Manager sends welcome email and intake form." },
+          { id: "tools", label: "Current Software Tools Involved", type: "text", placeholder: "e.g. HubSpot, Slack, Stripe, Google Workspace", defaultValue: "HubSpot, Slack, Stripe, Google Workspace" }
+        ],
+        systemPrompt: "You are a Principal Multi-Agent Systems Architect at Knoa.us. Transform manual SOPs into production-grade autonomous agent blueprints.",
+        buildPrompt: (v) => `Design a Multi-Agent Blueprint for "${v.workflowName}".\nCurrent Manual SOP: ${v.steps}\nTools: ${v.tools}\n\nInclude:\n1. Event Triggers & Orchestrator Agent\n2. Specialized Sub-Agents & Required API Tools\n3. Human-in-the-Loop (HITL) Governance Checkpoints\n4. Exception Handling & Fallback Logic\n5. Estimated Time Saved per Execution.`
+      },
+      {
+        id: "cold-outreach",
+        title: "Executive Cold Outreach & LinkedIn Engine",
+        category: "Revenue & Sales",
+        badge: "Pipeline",
+        description: "Generate 3 high-converting C-suite cold outreach variants plus a multi-touch LinkedIn & email follow-up sequence tailored to your ICP.",
+        icon: `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>`,
+        fields: [
+          { id: "icp", label: "Target Executive Persona (ICP)", type: "text", placeholder: "e.g. COO at $10M–$50M Logistics Companies", defaultValue: "VP of Operations at $15M+ B2B SaaS & Agencies" },
+          { id: "offer", label: "Your Core Offer / Value Proposition", type: "textarea", placeholder: "What outcome do you deliver?", defaultValue: "We deploy autonomous AI workforces that cut back-office operational overhead by 60% within 14 days." },
+          { id: "proof", label: "Key Case Study / Proof Point", type: "text", placeholder: "e.g. Saved $240K/yr for a 40-person fintech", defaultValue: "Reclaimed 1,200+ hours/month for a mid-market services firm" }
+        ],
+        systemPrompt: "You are an elite B2B Executive Copywriter & Revenue Architect. Write zero-fluff, peer-to-peer C-suite outreach that gets replies from busy decision-makers.",
+        buildPrompt: (v) => `Create an Executive Outreach Campaign for:\nICP: ${v.icp}\nOffer: ${v.offer}\nProof Point: ${v.proof}\n\nDeliver:\n1. Variant A: Direct ROI / Financial Angle (Email)\n2. Variant B: Operational Bottleneck / Pattern Interrupt (Email)\n3. Variant C: Concise LinkedIn Connection + DM\n4. 3-Step Value-Add Follow-Up Sequence (Days 3, 7, 14).`
+      },
+      {
+        id: "meeting-to-crm",
+        title: "Meeting Notes to CRM & Action Extractor",
+        category: "Operations & SOPs",
+        badge: "CRM Sync",
+        description: "Turn messy call transcripts or raw meeting notes into a structured executive summary, decisions log, owners/deadlines, and ready-to-paste CRM deal update.",
+        icon: `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>`,
+        fields: [
+          { id: "meetingType", label: "Meeting Type", type: "select", options: ["Enterprise Sales Discovery", "Executive Leadership Sync", "Client Onboarding Kickoff", "Vendor Negotiation"] },
+          { id: "notes", label: "Paste Raw Meeting Notes / Transcript", type: "textarea", placeholder: "Paste your raw notes here...", defaultValue: "Met with Sarah (COO at Apex). They have 18 support reps drowning in Zendesk tickets and manual HubSpot updates. Budget is $12k/mo if we can cut response time under 2 mins. Need security questionnaire by Friday. Next call Tuesday 2pm with their CTO Mike." }
+        ],
+        systemPrompt: "You are an Executive Chief of Staff & RevOps AI Agent. Extract structured intelligence from raw meeting notes with surgical precision.",
+        buildPrompt: (v) => `Process these ${v.meetingType} notes:\n"${v.notes}"\n\nOutput:\n1. Executive Summary (3 bullets max)\n2. Key Decisions & Buying Signals\n3. Action Items Table (Task | Owner | Deadline)\n4. Structured CRM Deal Update (Stage, Value, Blockers, Next Step).`
+      },
+      {
+        id: "contract-scanner",
+        title: "Contract & MSA Red-Flag Scanner",
+        category: "Risk & Finance",
+        badge: "Legal Risk",
+        description: "Scan client MSAs, vendor agreements, or SaaS contracts to flag liability traps, auto-renewal risks, IP ownership gaps, and suggested redlines.",
+        icon: `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>`,
+        fields: [
+          { id: "partyRole", label: "Your Position", type: "select", options: ["Service Provider / Agency", "Enterprise Buyer / Client", "SaaS Vendor"] },
+          { id: "clauseText", label: "Paste Contract Clauses or MSA Excerpt", type: "textarea", placeholder: "Paste indemnification, IP, payment, or termination clauses...", defaultValue: "Vendor shall indemnify Client for all unlimited consequential damages. All background IP and pre-existing code used in deliverables shall become sole property of Client. Agreement auto-renews for 24 months unless cancelled 90 days prior. Payment terms Net 90." }
+        ],
+        systemPrompt: "You are a Senior Commercial Counsel AI Assistant. Identify commercial and legal red flags clearly. Include a brief disclaimer that this is AI-assisted review, not formal legal advice.",
+        buildPrompt: (v) => `Review this contract excerpt from the perspective of the ${v.partyRole}:\n"${v.clauseText}"\n\nProvide:\n1. Risk Severity Score (Low / Medium / High / Critical)\n2. Flagged Clauses (Liability, IP, Renewal, Payment Terms)\n3. Specific Suggested Redline Language for each red flag.`
+      },
+      {
+        id: "objection-playbook",
+        title: "High-Ticket Sales Objection Playbook",
+        category: "Revenue & Sales",
+        badge: "Closing",
+        description: "Generate a 3-step executive rebuttal, psychological reframing questions, and a high-conviction closing script for any enterprise sales objection.",
+        icon: `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>`,
+        fields: [
+          { id: "dealSize", label: "Deal Size / ACV", type: "text", placeholder: "e.g. $48,000/yr", defaultValue: "$60,000 Annual Contract" },
+          { id: "objection", label: "Exact Prospect Objection", type: "textarea", placeholder: "What did the prospect say?", defaultValue: "We want to wait until next quarter because our internal IT team thinks they can build this in-house." }
+        ],
+        systemPrompt: "You are a Chief Revenue Officer specializing in $50K–$500K enterprise deals. Craft calm, authoritative, consultative objection-handling scripts.",
+        buildPrompt: (v) => `Build a High-Ticket Objection Playbook for a ${v.dealSize} deal.\nObjection: "${v.objection}"\n\nInclude:\n1. Root Cause Diagnosis (What they really mean)\n2. 3-Step Executive Rebuttal (Validate -> Reframe -> Cost of Inaction)\n3. 3 Socratic Reframing Questions\n4. Word-for-Word Closing Script to Lock Next Step.`
+      },
+      {
+        id: "ticket-triage",
+        title: "Support Ticket & Email Triage Classifier",
+        category: "Operations & SOPs",
+        badge: "Auto-Triage",
+        description: "Instantly classify inbound support tickets or executive emails by priority, sentiment, auto-reply draft, and autonomous resolution feasibility.",
+        icon: `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 13.5h3.86a2.25 2.25 0 012.012 1.244l.256.512a2.25 2.25 0 002.013 1.244h3.218a2.25 2.25 0 002.013-1.244l.256-.512a2.25 2.25 0 012.013-1.244h3.859m-19.5.338V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18v-4.162c0-.224-.034-.447-.1-.661L19.24 5.338a2.25 2.25 0 00-2.15-1.588H6.911a2.25 2.25 0 00-2.15 1.588L2.35 13.177a2.25 2.25 0 00-.1.661z"/></svg>`,
+        fields: [
+          { id: "message", label: "Paste Inbound Ticket or Customer Email", type: "textarea", placeholder: "Paste customer message...", defaultValue: "Hi, our enterprise billing invoice #4092 charged us twice this morning and our CFO is asking why our API webhook stopped syncing to Salesforce at 9 AM EST. Please fix ASAP." },
+          { id: "sla", label: "Company SLA Tier", type: "select", options: ["Enterprise VIP (< 15 min)", "Standard B2B (< 4 hrs)", "Self-Serve (< 24 hrs)"] }
+        ],
+        systemPrompt: "You are an Autonomous Support Triage & Routing Agent. Classify tickets accurately and draft empathetic, high-precision responses.",
+        buildPrompt: (v) => `Triage this inbound message (SLA: ${v.sla}):\n"${v.message}"\n\nProvide:\n1. Priority Level (P0–P3) & Sentiment Analysis\n2. Required Routing Department(s)\n3. Ready-to-Send Auto-Reply Draft\n4. Autonomous Resolution Feasibility (Can an AI agent resolve this end-to-end? How?).`
+      },
+      {
+        id: "board-memo",
+        title: "Board & Investor KPI Memo Synthesizer",
+        category: "Leadership & Strategy",
+        badge: "Executive",
+        description: "Transform raw monthly metrics, wins, and blockers into a crisp, investor-ready executive board update memo.",
+        icon: `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>`,
+        fields: [
+          { id: "period", label: "Reporting Period", type: "text", placeholder: "e.g. Q4 2026", defaultValue: "Q4 2026" },
+          { id: "metrics", label: "Raw KPIs, Highlights & Challenges", type: "textarea", placeholder: "Dump your raw numbers and notes...", defaultValue: "ARR hit $4.2M (+18% QoQ). Net Revenue Retention 114%. Burn reduced to $45k/mo. Closed 3 enterprise logos. Bottleneck: onboarding takes 21 days manually, delaying revenue recognition. Asking board for intros to VP Sales candidates." }
+        ],
+        systemPrompt: "You are a Fortune 500 Chief of Staff & Investor Relations Advisor. Write crisp, transparent, high-signal board updates.",
+        buildPrompt: (v) => `Synthesize a Board & Investor Update for ${v.period} from these raw notes:\n"${v.metrics}"\n\nStructure:\n1. TL;DR Executive Headline\n2. Key Financial & Operational KPIs\n3. Major Wins & Momentum\n4. Strategic Bottlenecks & Mitigation Plan\n5. Specific Board Asks.`
+      },
+      {
+        id: "role-splitter",
+        title: "Role-to-AI-Agent Splitter",
+        category: "Leadership & Strategy",
+        badge: "Org Design",
+        description: "Before making a $70K+ hire, split the job description into tasks that should be 100% AI-automated vs. high-leverage human-led responsibilities.",
+        icon: `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>`,
+        fields: [
+          { id: "roleTitle", label: "Job Role You Plan to Hire", type: "text", placeholder: "e.g. Revenue Operations Manager / Executive Assistant", defaultValue: "Sales & Marketing Operations Coordinator" },
+          { id: "salary", label: "Target Annual Salary ($ USD)", type: "number", placeholder: "e.g. 80000", defaultValue: "80000" },
+          { id: "responsibilities", label: "Key Responsibilities", type: "textarea", placeholder: "List the day-to-day tasks...", defaultValue: "Lead enrichment in Apollo, CRM data hygiene, weekly pipeline reporting, scheduling discovery calls, drafting follow-up emails, managing event logistics, and building quarterly board decks." }
+        ],
+        systemPrompt: "You are an AI-Native Organizational Design Consultant at Knoa.us. Help founders avoid unnecessary headcount by separating autonomous AI tasks from human judgment tasks.",
+        buildPrompt: (v) => `Analyze the role "${v.roleTitle}" ($${v.salary}/yr).\nResponsibilities: ${v.responsibilities}\n\nProvide:\n1. AI-Automatable Tasks (with specific agent types)\n2. Human-Led Strategic Tasks\n3. Hiring Recommendation (Hire Full-Time vs. Fractional + AI Agent Stack)\n4. Estimated Annual Cost Savings.`
+      },
+      {
+        id: "lead-scorer",
+        title: "Inbound Lead Qualification (MEDDIC/BANT) Scorer",
+        category: "Revenue & Sales",
+        badge: "0–100 Score",
+        description: "Score any inbound lead 0–100 against MEDDIC & BANT criteria, uncover missing discovery questions, and draft a sharp qualification reply.",
+        icon: `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.562.562 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>`,
+        fields: [
+          { id: "leadInfo", label: "Inbound Lead Details / Inquiry", type: "textarea", placeholder: "Paste lead form submission, email, or LinkedIn profile...", defaultValue: "David Chen, Director of Operations at Meridian Health (85 employees). Submitted form: 'Looking to automate patient intake and insurance verification across our 4 clinics before Q2. Currently spending 120 hrs/wk manually.'" }
+        ],
+        systemPrompt: "You are an Enterprise Revenue Qualification Agent. Score inbound leads rigorously using MEDDIC and BANT.",
+        buildPrompt: (v) => `Score this inbound lead:\n"${v.leadInfo}"\n\nDeliver:\n1. Overall Qualification Score (0–100) & Priority Tier\n2. MEDDIC / BANT Breakdown\n3. Top 4 Missing Discovery Questions to Ask Immediately\n4. Ready-to-Send Executive Qualification Email.`
+      },
+      {
+        id: "pricing-architect",
+        title: "High-Ticket Offer & Pricing Tier Architect",
+        category: "Leadership & Strategy",
+        badge: "Monetization",
+        description: "Architect a 3-tier value-based pricing structure with anchor pricing, margin protection, and an irresistible enterprise guarantee.",
+        icon: `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>`,
+        fields: [
+          { id: "service", label: "Core Service or Product", type: "text", placeholder: "e.g. B2B AI Automation Retainer / Fractional CFO", defaultValue: "Custom Agentic AI Workflow Implementation & Managed Ops" },
+          { id: "targetClient", label: "Target Client Segment", type: "text", placeholder: "e.g. $5M–$30M B2B Agencies & SaaS", defaultValue: "$5M–$30M Mid-Market Enterprises" },
+          { id: "currentPrice", label: "Current Average Price ($ USD)", type: "text", placeholder: "e.g. $5,000/mo", defaultValue: "$6,500/mo" }
+        ],
+        systemPrompt: "You are a Value-Based Pricing Strategist for high-ticket B2B firms. Design lucrative 3-tier Good/Better/Best pricing architectures with clear anchor psychology.",
+        buildPrompt: (v) => `Architect a 3-Tier High-Ticket Pricing Matrix for:\nService: ${v.service}\nTarget Client: ${v.targetClient}\nCurrent Price: ${v.currentPrice}\n\nInclude:\n1. Tier 1 (Core), Tier 2 (Recommended Growth), Tier 3 (Enterprise Anchor)\n2. Deliverables & SLA Differentiation\n3. Risk-Reversal / Performance Guarantee\n4. Upsell & Expansion Path.`
+      },
+      {
+        id: "readiness-grader",
+        title: "Tech Stack AI Readiness Grader",
+        category: "Risk & Finance",
+        badge: "Audit Score",
+        description: "Evaluate your current CRM, ERP, and collaboration stack to receive an AI Readiness Score (0–100) and your top 3 highest-ROI quick-win agents.",
+        icon: `<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z"/></svg>`,
+        fields: [
+          { id: "stack", label: "Current Software Stack", type: "text", placeholder: "e.g. HubSpot, Slack, Notion, QuickBooks, Gmail", defaultValue: "Salesforce, Slack, Zendesk, NetSuite, Google Workspace" },
+          { id: "dataQuality", label: "Internal Data & SOP Documentation Maturity", type: "select", options: ["Scattered / Tribal Knowledge", "Partially Documented in Docs/Notion", "Well-Structured & API-Accessible"] },
+          { id: "bottleneck", label: "Biggest Operational Bottleneck", type: "textarea", placeholder: "Where is your team losing the most hours?", defaultValue: "Data doesn't sync cleanly between Salesforce, Zendesk, and NetSuite; ops team spends 25 hrs/wk reconciling reports." }
+        ],
+        systemPrompt: "You are a Chief AI Architect at Knoa.us. Audit enterprise tech stacks for agentic AI readiness and prioritize high-ROI quick wins.",
+        buildPrompt: (v) => `Grade AI Readiness for this organization:\nTech Stack: ${v.stack}\nData Maturity: ${v.dataQuality}\nPrimary Bottleneck: ${v.bottleneck}\n\nProvide:\n1. AI Readiness Score (0–100) & Grade (A–F)\n2. Integration Strengths & Architecture Gaps\n3. Top 3 Quick-Win Autonomous Agents (Deployable in 14 Days)\n4. Recommended Security & Governance First Steps.`
+      }
+    ];
+
+    // =========================================================================
+    // 2. DOM RENDERING: TOOLS GRID & FOOTER LINKS
+    // =========================================================================
+    let activeCategory = "All";
+    let currentTool = null;
+    let lastRawMarkdown = "";
+
+    function renderToolsGrid() {
+      const grid = document.getElementById("tools-grid");
+      const filtered = activeCategory === "All"
+        ? TOOLS
+        : TOOLS.filter(t => t.category === activeCategory);
+
+      grid.innerHTML = filtered.map(tool => `
+        <div onclick="openToolModal('${tool.id}')" class="card-luxury group cursor-pointer rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 text-gold group-hover:bg-gold group-hover:text-onyx transition-colors">
+                ${tool.icon}
+              </div>
+              <span class="rounded-full border border-borderSubtle bg-onyx px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-400 group-hover:border-gold/30 group-hover:text-gold transition-colors">
+                ${tool.badge}
+              </span>
+            </div>
+            <div class="text-[11px] font-medium text-gold/90 mb-1">${tool.category}</div>
+            <h3 class="font-display text-base font-bold text-white group-hover:text-goldLight transition-colors">${tool.title}</h3>
+            <p class="mt-2 text-xs text-zinc-400 leading-relaxed">${tool.description}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-borderSubtle flex items-center justify-between text-xs font-semibold text-zinc-300 group-hover:text-gold transition-colors">
+            <span>Launch Agent</span>
+            <svg class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderFooterLinks() {
+      const container = document.getElementById("footer-tool-links");
+      container.innerHTML = TOOLS.map(t => `
+        <button onclick="openToolModal('${t.id}')" class="text-left hover:text-gold transition-colors truncate">
+          • ${t.title}
+        </button>
+      `).join("");
+    }
+
+    // Category Filter Tab Clicks
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.category;
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.remove("bg-gold", "text-onyx", "border-gold", "font-semibold");
+          b.classList.add("bg-obsidian", "text-zinc-300", "border-borderSubtle", "font-medium");
+        });
+        btn.classList.remove("bg-obsidian", "text-zinc-300", "border-borderSubtle", "font-medium");
+        btn.classList.add("bg-gold", "text-onyx", "border-gold", "font-semibold");
+        renderToolsGrid();
+      });
+    });
+
+    // =========================================================================
+    // 3. TOOL MODAL WORKSPACE & GEMINI API EXECUTION
+    // =========================================================================
+    const modal = document.getElementById("tool-modal");
+
+    function openToolModal(toolId) {
+      const tool = TOOLS.find(t => t.id === toolId);
+      if (!tool) return;
+      currentTool = tool;
+      lastRawMarkdown = "";
+
+      document.getElementById("modal-icon").innerHTML = tool.icon;
+      document.getElementById("modal-category").textContent = tool.category;
+      document.getElementById("modal-title").textContent = tool.title;
+      document.getElementById("modal-desc").textContent = tool.description;
+
+      // Render dynamic input fields
+      const fieldsContainer = document.getElementById("tool-fields-container");
+      fieldsContainer.innerHTML = tool.fields.map(f => {
+        if (f.type === "textarea") {
+          return `
+            <div>
+              <label for="field-${f.id}" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">${f.label}</label>
+              <textarea id="field-${f.id}" rows="4" placeholder="${f.placeholder || ''}" class="w-full rounded-xl border border-borderSubtle bg-onyx px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-gold focus:outline-none">${f.defaultValue || ''}</textarea>
+            </div>`;
+        } else if (f.type === "select") {
+          return `
+            <div>
+              <label for="field-${f.id}" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">${f.label}</label>
+              <select id="field-${f.id}" class="w-full rounded-xl border border-borderSubtle bg-onyx px-3.5 py-2.5 text-sm text-white focus:border-gold focus:outline-none">
+                ${f.options.map(opt => `<option value="${opt}">${opt}</option>`).join("")}
+              </select>
+            </div>`;
+        } else {
+          return `
+            <div>
+              <label for="field-${f.id}" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">${f.label}</label>
+              <input type="${f.type}" id="field-${f.id}" value="${f.defaultValue || ''}" placeholder="${f.placeholder || ''}" class="w-full rounded-xl border border-borderSubtle bg-onyx px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-gold focus:outline-none" />
+            </div>`;
+        }
+      }).join("");
+
+      // Reset output pane
+      document.getElementById("output-empty").classList.remove("hidden");
+      document.getElementById("output-empty").classList.add("flex");
+      document.getElementById("output-loading").classList.add("hidden");
+      document.getElementById("output-loading").classList.remove("flex");
+      document.getElementById("output-content").classList.add("hidden");
+      document.getElementById("output-kpi-strip").classList.add("hidden");
+      document.getElementById("output-kpi-strip").classList.remove("grid");
+      document.getElementById("output-actions").classList.add("hidden");
+      document.getElementById("output-actions").classList.remove("flex");
+      document.getElementById("lead-bridge-cta").classList.add("hidden");
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeToolModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("close-modal-btn").addEventListener("click", closeToolModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeToolModal();
+    });
+
+    // Exponential Backoff Fetch for Gemini API
+    async function callGeminiWithRetry(systemPrompt, userPrompt, maxRetries = 3) {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            if (attempt < maxRetries && (response.status === 429 || response.status >= 500)) {
+              await new Promise(r => setTimeout(r, delay));
+              delay *= 2;
+              continue;
+            }
+            throw new Error(`API Error (${response.status})`);
+          }
+
+          const data = await response.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error("Empty response from AI agent.");
+          return text;
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    // Lightweight, Safe Markdown-to-HTML Renderer
+    function renderMarkdown(md) {
+      let html = md
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      // Headings
+      html = html.replace(/^### (.*$)/gim, "<h3>$1</h3>");
+      html = html.replace(/^## (.*$)/gim, "<h2>$1</h2>");
+      html = html.replace(/^# (.*$)/gim, "<h1>$1</h1>");
+
+      // Bold & Italic & Inline Code
+      html = html.replace(/\*\*(.*?)\*\*/gim, "<strong>$1</strong>");
+      html = html.replace(/\*(.*?)\*/gim, "<em>$1</em>");
+      html = html.replace(/`(.*?)`/gim, "<code>$1</code>");
+
+      // Blockquotes
+      html = html.replace(/^> (.*$)/gim, "<blockquote>$1</blockquote>");
+
+      // Lists (simple line-based grouping)
+      const lines = html.split("\n");
+      let out = [];
+      let inUl = false;
+      let inOl = false;
+
+      for (let line of lines) {
+        const trimmed = line.trim();
+        if (/^[-*] /.test(trimmed)) {
+          if (inOl) { out.push("</ol>"); inOl = false; }
+          if (!inUl) { out.push("<ul>"); inUl = true; }
+          out.push(`<li>${trimmed.replace(/^[-*] /, "")}</li>`);
+        } else if (/^\d+\. /.test(trimmed)) {
+          if (inUl) { out.push("</ul>"); inUl = false; }
+          if (!inOl) { out.push("<ol>"); inOl = true; }
+          out.push(`<li>${trimmed.replace(/^\d+\. /, "")}</li>`);
+        } else {
+          if (inUl) { out.push("</ul>"); inUl = false; }
+          if (inOl) { out.push("</ol>"); inOl = false; }
+          if (trimmed === "") {
+            continue;
+          } else if (/^<(h1|h2|h3|blockquote)/.test(trimmed)) {
+            out.push(trimmed);
+          } else {
+            out.push(`<p>${trimmed}</p>`);
+          }
+        }
+      }
+      if (inUl) out.push("</ul>");
+      if (inOl) out.push("</ol>");
+      return out.join("\n");
+    }
+
+    // Handle Tool Form Submit
+    document.getElementById("tool-input-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentTool) return;
+
+      const values = {};
+      currentTool.fields.forEach(f => {
+        const el = document.getElementById(`field-${f.id}`);
+        values[f.id] = el ? el.value.trim() : "";
+      });
+
+      const runBtn = document.getElementById("run-agent-btn");
+      runBtn.disabled = true;
+      runBtn.innerHTML = `<span class="h-4 w-4 animate-spin rounded-full border-2 border-onyx border-t-transparent"></span><span>Executing Agent...</span>`;
+
+      document.getElementById("output-empty").classList.add("hidden");
+      document.getElementById("output-empty").classList.remove("flex");
+      document.getElementById("output-content").classList.add("hidden");
+      document.getElementById("lead-bridge-cta").classList.add("hidden");
+      document.getElementById("output-actions").classList.add("hidden");
+      document.getElementById("output-loading").classList.remove("hidden");
+      document.getElementById("output-loading").classList.add("flex");
+
+      // Optional deterministic KPI strip
+      const kpiStrip = document.getElementById("output-kpi-strip");
+      if (typeof currentTool.computeKPIs === "function") {
+        const kpis = currentTool.computeKPIs(values);
+        kpiStrip.innerHTML = kpis.map(k => `
+          <div class="rounded-xl border border-borderSubtle bg-obsidian p-3.5">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">${k.label}</div>
+            <div class="mt-1 font-display text-xl font-extrabold ${k.accent}">${k.value}</div>
+          </div>
+        `).join("");
+        kpiStrip.classList.remove("hidden");
+        kpiStrip.classList.add("grid");
+      } else {
+        kpiStrip.classList.add("hidden");
+        kpiStrip.classList.remove("grid");
+      }
+
+      try {
+        const prompt = currentTool.buildPrompt(values);
+        const markdownResult = await callGeminiWithRetry(currentTool.systemPrompt, prompt);
+        lastRawMarkdown = markdownResult;
+
+        document.getElementById("output-loading").classList.add("hidden");
+        document.getElementById("output-loading").classList.remove("flex");
+
+        const contentEl = document.getElementById("output-content");
+        contentEl.innerHTML = renderMarkdown(markdownResult);
+        contentEl.classList.remove("hidden");
+
+        document.getElementById("output-actions").classList.remove("hidden");
+        document.getElementById("output-actions").classList.add("flex");
+        document.getElementById("lead-bridge-cta").classList.remove("hidden");
+      } catch (err) {
+        document.getElementById("output-loading").classList.add("hidden");
+        document.getElementById("output-loading").classList.remove("flex");
+        const contentEl = document.getElementById("output-content");
+        contentEl.innerHTML = `
+          <div class="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">
+            <strong>Agent Connection Notice:</strong> Unable to reach the Gemini API right now (${err.message}). Please try again in a moment.
+          </div>`;
+        contentEl.classList.remove("hidden");
+        document.getElementById("lead-bridge-cta").classList.remove("hidden");
+      } finally {
+        runBtn.disabled = false;
+        runBtn.innerHTML = `
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+          </svg>
+          <span>Run Knoa AI Agent</span>`;
+      }
+    });
+
+    // Copy to Clipboard (using document.execCommand for iframe compatibility)
+    document.getElementById("copy-output-btn").addEventListener("click", () => {
+      if (!lastRawMarkdown) return;
+      const textarea = document.createElement("textarea");
+      textarea.value = lastRawMarkdown;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Deliverable copied to clipboard");
+      } catch (e) {
+        showToast("Unable to copy text");
+      }
+      document.body.removeChild(textarea);
+    });
+
+    // Download as Markdown
+    document.getElementById("download-md-btn").addEventListener("click", () => {
+      if (!lastRawMarkdown || !currentTool) return;
+      const blob = new Blob([`# ${currentTool.title} — Knoa.us\n\n${lastRawMarkdown}`], { type: "text/markdown" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `knoa-${currentTool.id}.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Markdown deliverable downloaded");
+    });
+
+    // Lead Generation Bridge: Pre-fill Consultation Funnel
+    document.getElementById("bridge-prequalify-btn").addEventListener("click", () => {
+      const toolTitle = currentTool ? currentTool.title : "Autonomous AI Agent";
+      closeToolModal();
+      const briefEl = document.getElementById("f-brief");
+      briefEl.value = `Interested in deploying a 24/7 production autonomous agent based on the "${toolTitle}" workflow we just tested on Knoa.us.`;
+      document.getElementById("audit-funnel").scrollIntoView({ behavior: "smooth" });
+      showToast(`Pre-filled audit form with: ${toolTitle}`);
+    });
+
+    // =========================================================================
+    // 4. 3-STEP EXECUTIVE PRE-QUALIFICATION FUNNEL
+    // =========================================================================
+    let currentStep = 1;
+
+    function updateStepperUI(step) {
+      document.querySelectorAll(".funnel-step").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`step-${step}`).classList.remove("hidden");
+
+      document.querySelectorAll(".step-indicator").forEach(ind => {
+        const s = Number(ind.dataset.step);
+        const num = ind.querySelector(".step-num");
+        const lbl = ind.querySelector("span:last-child");
+        if (s <= step) {
+          num.className = "step-num flex h-8 w-8 items-center justify-center rounded-full bg-gold text-xs font-bold text-onyx";
+          if (lbl) lbl.className = "hidden sm:inline text-xs font-semibold text-white";
+        } else {
+          num.className = "step-num flex h-8 w-8 items-center justify-center rounded-full border border-borderSubtle bg-onyx text-xs font-bold text-zinc-400";
+          if (lbl) lbl.className = "hidden sm:inline text-xs font-medium text-zinc-400";
+        }
+      });
+      hideFunnelError();
+    }
+
+    function showFunnelError(msg) {
+      const el = document.getElementById("funnel-error");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function hideFunnelError() {
+      document.getElementById("funnel-error").classList.add("hidden");
+    }
+
+    function nextStep(target) {
+      if (currentStep === 1) {
+        const name = document.getElementById("f-name").value.trim();
+        const role = document.getElementById("f-role").value.trim();
+        const web = document.getElementById("f-website").value.trim();
+        if (!name || !role || !web) {
+          showFunnelError("Please complete your Name, Role/Title, and Company Website to proceed.");
+          return;
+        }
+      }
+      currentStep = target;
+      updateStepperUI(target);
+    }
+
+    function prevStep(target) {
+      currentStep = target;
+      updateStepperUI(target);
+    }
+
+    document.getElementById("audit-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("f-email").value.trim();
+      const phone = document.getElementById("f-phone").value.trim();
+      if (!email || !phone) {
+        showFunnelError("Please provide your Work Email and WhatsApp / Direct Phone for executive handoff.");
+        return;
+      }
+
+      const checkedStack = Array.from(document.querySelectorAll("#f-stack-group input:checked")).map(i => i.value);
+      const data = {
+        refId: `KNOA-2026-${Math.floor(1000 + Math.random() * 9000)}`,
+        name: document.getElementById("f-name").value.trim(),
+        role: document.getElementById("f-role").value.trim(),
+        website: document.getElementById("f-website").value.trim(),
+        team: document.getElementById("f-team").value,
+        revenue: document.getElementById("f-revenue").value,
+        bottleneck: document.getElementById("f-bottleneck").value,
+        stack: checkedStack.length ? checkedStack.join(", ") : "Custom / Not Specified",
+        timeline: document.getElementById("f-timeline").value,
+        budget: document.getElementById("f-budget").value,
+        email,
+        phone,
+        brief: document.getElementById("f-brief").value.trim() || "Executive AI Workforce Consultation"
+      };
+
+      document.getElementById("brief-ref-id").textContent = `Reference ID: ${data.refId}`;
+      document.getElementById("brief-summary-grid").innerHTML = `
+        <div><span class="text-xs text-zinc-500 block">Executive Contact</span><span class="font-semibold text-white">${data.name} (${data.role})</span></div>
+        <div><span class="text-xs text-zinc-500 block">Organization</span><span class="font-semibold text-white">${data.website} • ${data.team}</span></div>
+        <div><span class="text-xs text-zinc-500 block">Revenue & Budget Tier</span><span class="font-semibold text-emeraldAccent">${data.revenue} • ${data.budget}</span></div>
+        <div><span class="text-xs text-zinc-500 block">Target Timeline</span><span class="font-semibold text-gold">${data.timeline}</span></div>
+        <div class="sm:col-span-2"><span class="text-xs text-zinc-500 block">Primary Bottleneck & Stack</span><span class="text-zinc-200">${data.bottleneck} (${data.stack})</span></div>
+        <div class="sm:col-span-2"><span class="text-xs text-zinc-500 block">Project Brief</span><span class="text-zinc-300">${data.brief}</span></div>
+      `;
+
+      const summaryText = `KNOA.US AI AUDIT BRIEF (${data.refId})%0AName: ${data.name} (${data.role})%0ACompany: ${data.website} | Team: ${data.team} | Rev: ${data.revenue}%0ABottleneck: ${data.bottleneck}%0AStack: ${data.stack}%0ATimeline: ${data.timeline} | Budget: ${data.budget}%0ABrief: ${data.brief}`;
+      document.getElementById("handoff-email").href = `mailto:concierge@knoa.us?subject=Knoa%20AI%20Audit%20Brief%20(${data.refId})&body=${summaryText}`;
+      document.getElementById("handoff-whatsapp").href = `https://wa.me/?text=${summaryText}`;
+
+      document.getElementById("audit-form").classList.add("hidden");
+      document.getElementById("funnel-stepper").classList.add("hidden");
+      document.getElementById("readiness-brief").classList.remove("hidden");
+      hideFunnelError();
+      showToast("Implementation Readiness Brief generated");
+    });
+
+    function resetFunnel() {
+      document.getElementById("readiness-brief").classList.add("hidden");
+      document.getElementById("audit-form").classList.remove("hidden");
+      document.getElementById("funnel-stepper").classList.remove("hidden");
+      updateStepperUI(1);
+    }
+
+    // =========================================================================
+    // 5. UTILITIES & INITIALIZATION
+    // =========================================================================
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = message;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 3200);
+    }
+
+    // Mobile Menu Toggle
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+
+    // Initialize on load
+    renderToolsGrid();
+    renderFooterLinks();
+  </script>
+</body>
+</html>
